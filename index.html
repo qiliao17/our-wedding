@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F5EF">
+
+    <title>Jeremy & Qi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="%BASE_URL%favicon.ico">
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #F7F3ED;
+        }
+
+        #login-page,
+        #website-page {
+            display: none;
+        }
+
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #FFFFFF;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            visibility: visible;
+
+            animation: loadingFadeIn 0.5s ease forwards;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            animation: none;
+            pointer-events: none;
+        }
+
+        @keyframes loadingFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #loading-screen {
+                animation-duration: 0.01ms;
+            }
+        }
+    </style>
+
+</head>
+<body>
+<div id="loading-screen">
+    <div class="loading-content">
+        <div class="monogram">J & Q</div>
+
+        <h1>Something beautiful is coming</h1>
+
+        <p>Preparing your experience...</p>
+
+        <div class="loading-line">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Login screen -->
+<div id="login-page" style="display: none;">
+    <h1>Jeremy & Qi</h1>
+    <p>Enter the password to join us.</p>
+    <form id="loginForm">
+        <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter password"
+                required
+        />
+
+        <button id="login-button" type="submit">Enter</button>
+    </form>
+    <p id="error"></p>
+</div>
+
+
+
+<!-- Wedding website -->
+<div id="website-page" style="display: none;">
+<div id="site-header"></div>
+
+    <div id="homepage-content" class="subpage">
+<main>
+    <section class="hero" id="home">
+        <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>
+                <span data-config="couple.name1"></span>
+                &
+                <span data-config="couple.name2"></span>
+            </h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">ARE GETTING MARRIED</p>
+            <p class="hero-date" data-config="date.full"></p>
+
+            <a href="#details" class="button button-light">
+                EXPLORE OUR WEDDING
+            </a>
+        </div>
+    </section>
+
+    <section class="welcome section">
+        <h2>We can't wait to<br><em>celebrate with you.</em></h2>
+
+        <div class="countdown" id="countdown">
+            <div><span id="days">000</span><small>DAYS</small></div>
+            <div><span id="hours">00</span><small>HOURS</small></div>
+            <div><span id="minutes">00</span><small>MINUTES</small></div>
+            <div><span id="seconds">00</span><small>SECONDS</small></div>
+        </div>
+    </section>
+
+    <section class="details section" id="details">
+        <div class="section-heading">
+            <p class="eyebrow">THE CELEBRATION</p>
+            <h2>Wedding Details</h2>
+            <p>Everything you need to know about our special day.</p>
+        </div>
+
+        <div class="details-grid">
+        </div>
+
+        <div id="map-container">
+        </div>
+    </section>
+
+    <section class="schedule section" id="schedule">
+        <div class="section-heading">
+            <p class="eyebrow">SAVE THE DATE</p>
+            <h2>The Day's Schedule</h2>
+            <p>A little preview of how we'll celebrate.</p>
+        </div>
+
+        <div class="timeline">
+
+        </div>
+    </section>
+
+    <section class="menu-section section" id="menu">
+        <div class="section-heading">
+            <p class="eyebrow">LET'S EAT</p>
+            <h2>The Menu</h2>
+            <p>A delicious evening awaits.</p>
+        </div>
+
+        <div class="menu-grid">
+        </div>
+
+        <p class="menu-note">
+            Please let us know about dietary restrictions
+            or allergies when submitting your RSVP.
+        </p>
+    </section>
+
+    <section class="registry section" id="registry">
+        <p class="eyebrow">YOUR PRESENCE IS THE BEST GIFT</p>
+        <h2>Registry & Honeymoon</h2>
+        <p>
+            Having you celebrate with us means the world.
+            For those who have asked, we've put together
+            a small registry and honeymoon fund.
+        </p>
+
+        <div class="registry-links">
+        </div>
+    </section>
+
+        <section class="section photos" id="photos">
+            <div class="section-heading">
+                <p class="eyebrow">OUR JOURNEY</p>
+                <h2>A Little Look at Our Story</h2>
+                <p>Some of our favorite moments together.</p>
+            </div>
+
+            <div class="photo-timeline">
+
+            </div>
+        </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+        <button
+                class="lightbox-close"
+                type="button"
+                aria-label="Close photo viewer"
+        >
+            &times;
+        </button>
+
+        <button
+                class="lightbox-prev"
+                type="button"
+                aria-label="Previous photo"
+        >
+            &#10094;
+        </button>
+
+        <div class="lightbox-content">
+            <img
+                    src=""
+                    alt=""
+                    id="lightbox-image"
+            >
+            <p id="lightbox-caption"></p>
+        </div>
+
+        <button
+                class="lightbox-next"
+                type="button"
+                aria-label="Next photo"
+        >
+            &#10095;
+        </button>
+
+        <div
+                class="lightbox-counter"
+                id="lightbox-counter"
+                aria-live="polite"
+                aria-atomic="true"
+        ></div>
+    </dialog>
+
+
+    <section class="rsvp section" id="rsvp">
+        <p class="eyebrow">WE HOPE YOU CAN JOIN US</p>
+        <h2>Kindly RSVP</h2>
+        <p>Please respond by
+            <span data-config="rsvp.long"></span>
+            .
+            We look forward to celebrating with you!
+        </p>
+        <button class="button button-light" id="rsvpButton"
+                onclick="window.location.href='#rsvp'">
+            RESPOND TO INVITATION
+        </button>
+    </section>
+</main>
+    </div>
+
+<div id="rsvpPage" class="subpage">
+    <a href="#home" class="back-button">
+        <span aria-hidden="true">←</span> Back to Home
+    </a>
+    <div class="rsvp-container">
+
+        <p class="eyebrow">WE WOULD LOVE TO CELEBRATE WITH YOU</p>
+
+        <h1>Kindly Reply</h1>
+
+        <p class="subtitle">
+            Your contact info will only be used for wedding updates.
+        </p>
+
+        <form id="rsvpForm" method="POST" target="rsvpResponse" novalidate>
+
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Your full name"
+                        required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Your email address"
+                        required
+                >
+            </div>
+
+            <fieldset class="form-group">
+                <legend>Will you be joining us? <span class="required">*</span></legend>
+
+                <label class="radio-option">
+                    <input type="radio" name="attending" value="Yes" required>
+                    Joyfully accepts
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="attending" value="No">
+                    Regretfully declines
+                </label>
+            </fieldset>
+
+            <div id="plusOneSection">
+
+                <fieldset class="form-group">
+                    <legend>Will you be bringing a plus one?</legend>
+
+                    <label class="radio-option">
+                        <input type="radio" name="plusOne" value="Yes">
+                        Yes
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="plusOne" value="No">
+                        No
+                    </label>
+                </fieldset>
+
+                <div id="plusOneNameSection">
+                    <div class="form-group">
+                        <label for="plusOneName">Plus One's Full Name</label>
+                        <input
+                                type="text"
+                                id="plusOneName"
+                                name="plusOneName"
+                                placeholder="Guest's full name"
+                        >
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="dietary">
+                    Food Allergies & Dietary Preferences
+                </label>
+                <textarea
+                        id="dietary"
+                        name="dietary"
+                        rows="4"
+                        placeholder="Please let us know about any allergies or dietary requirements..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message to the Couple</label>
+                <textarea
+                        id="message"
+                        name="message"
+                        rows="3"
+                        placeholder="Leave us a little note (optional)"
+                ></textarea>
+            </div>
+
+            <button type="submit" id="submitButton">
+                Submit RSVP
+            </button>
+
+            <p id="rsvpMessage" role="status"></p>
+
+        </form>
+        <iframe name="rsvpResponse" hidden></iframe>
+
+
+        <div id="successMessage" class="success-card" hidden>
+
+            <div class="success-decoration">✳</div>
+
+            <p class="success-eyebrow">A LITTLE NOTE FROM US</p>
+
+            <h2>Thank You!</h2>
+
+            <div class="success-divider">
+                <span></span>
+                <span>♥</span>
+                <span></span>
+            </div>
+
+            <p class="success-main">
+                Your RSVP has been received.
+            </p>
+
+            <p class="success-subtext">
+                We're so grateful you're celebrating this special
+                moment with us. We can't wait to see you!
+            </p>
+
+            <p class="success-signature">
+                With love,
+                <br>
+                The Happy Couple
+            </p>
+
+            <a href="#home" class="home-button">
+                BACK TO HOME
+            </a>
+
+        </div>
+
+
+    </div>
+</div>
+
+    <!-- Separate FAQ page -->
+    <div id="faqPage" class="subpage">
+        <a href="#home" class="back-button">
+            <span aria-hidden="true">←</span> Back to Home
+        </a>
+        <div class="faq-container">
+
+            <p class="eyebrow">THE LITTLE DETAILS</p>
+            <h1>Frequently Asked Questions</h1>
+            <p class="faq-intro">
+                Everything you need to know before celebrating
+                our special day with us.
+            </p>
+
+            <div class="faq-list">
+
+            </div>
+
+            <div class="faq-footer">
+                <p>Still have questions?</p>
+                <h2>We're happy to help. Send us a message when you RSVP</h2>
+                <a href="#rsvp" class="button button-dark">
+                    RSVP HERE
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+<script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>
