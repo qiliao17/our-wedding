@@ -2,7 +2,7 @@
 import "../styles/main.css";
 import "../styles/faq.css";
 import {safeUrl, WeddingData} from "../utils/weddingData";
-import {createElement} from "./weddingDetails";
+import {createElement} from "../utils/utils";
 import {FaqItem} from "../config";
 
 function renderFAQItem(faq: FaqItem): HTMLDetailsElement {

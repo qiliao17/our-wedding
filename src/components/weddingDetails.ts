@@ -1,17 +1,6 @@
 import {formatTime, safeUrl, WeddingData} from "../utils/weddingData";
-
-export function createElement<K extends keyof HTMLElementTagNameMap>(
-    tag: K,
-    className?: string,
-    text?: string
-): HTMLElementTagNameMap[K] {
-    const element = document.createElement(tag);
-
-    if (className) element.className = className;
-    if (text) element.textContent = text;
-
-    return element;
-}
+import {createIcon} from "../utils/icons";
+import {createElement} from "../utils/utils";
 
 function renderDetails(data: WeddingData): void {
     const container = document.querySelector(".details-grid");
@@ -23,7 +12,7 @@ function renderDetails(data: WeddingData): void {
     // When
     const when = createElement("article", "detail-card");
     when.append(
-        createElement("div", "detail-icon", "✧"),
+        createIcon('calendar'),
         createElement("h3", "", "When"),
         createElement("p", "", data.date.full),
         createElement("p", "", formatTime(data.schedule[0].time) + " onwards")
@@ -32,17 +21,29 @@ function renderDetails(data: WeddingData): void {
     // Where
     const where = createElement("article", "detail-card");
     where.append(
-        createElement("div", "detail-icon", "⌖"),
-        createElement("h3", "", "Where"),
+        createIcon('location'),
+        createElement("h3", "", "Where")
+    );
+
+    const venueLink = createElement("a", "venue-address");
+
+    venueLink.href = data.venue.mapUrl;
+
+    venueLink.target = "_blank";
+    venueLink.rel = "noopener noreferrer";
+
+    venueLink.append(
         createElement("p", "", data.venue.name),
         createElement("p", "", data.venue.address),
         createElement("p", "", data.venue.city)
     );
 
+    where.append(venueLink);
+
     // Dress code
     const dressCode = createElement("article", "detail-card");
     dressCode.append(
-        createElement("div", "detail-icon", "♡"),
+        createIcon('dress'),
         createElement("h3", "", "Dress Code"),
         createElement("p", "", data.dressCode)
     );
@@ -135,14 +136,4 @@ export function renderSections(data: WeddingData): void {
     renderSchedule(data);
     renderMenu(data);
     renderRegistry(data);
-}
-
-export function getElement<T extends HTMLElement>(id: string): T {
-    const element = document.getElementById(id);
-
-    if (!element) {
-        throw new Error(`Required element #${id} was not found`);
-    }
-
-    return element as T;
 }

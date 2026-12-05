@@ -2,14 +2,15 @@
 import "./styles/main.css";
 import { initCountdown } from "./components/countdown";
 import {renderConfig} from "./renderConfig";
-import {initLightbox, renderHero, renderPhotoTimeline} from "./components/photos";
+import {initLightbox, initPhotoUpload, renderHero, renderPhotoTimeline} from "./components/photos";
 import {initHeader} from "./components/header";
 import {WeddingConfig} from "./config";
 import {convertWeddingDataFrom, safeUrl} from "./utils/weddingData";
-import {getElement, renderSections} from "./components/weddingDetails";
+import {renderSections} from "./components/weddingDetails";
 import {renderFAQs} from "./components/faq";
 import {initRSVP, resetRSVP} from "./components/rsvp";
 import {apiRequest} from "./services/api";
+import {getElement} from "./utils/utils";
 
 
 
@@ -156,34 +157,17 @@ function initializeWebsite(config: WeddingConfig){
     const weddingData = convertWeddingDataFrom(config);
 
     renderConfig(weddingData);
-    initHeader();
+    initHeader(weddingData.couple.initials);
     initCountdown(config.wedding.date);
     renderSections(weddingData);
-    renderEmbedMap(weddingData.venue.mapUrl);
+    // renderEmbedMap(weddingData.venue.mapUrl);
     renderHero(weddingData.hero);
     renderPhotoTimeline(weddingData);
     initLightbox();
+    initPhotoUpload(config.photoshare);
     renderFAQs(weddingData);
     navigate();
     initRSVP();
-}
-
-function renderEmbedMap(iframeSrc: string): void {
-    const container = getElement("map-container");
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "map-container";
-
-    const iframe = document.createElement("iframe");
-
-    iframe.src = safeUrl(iframeSrc);
-    iframe.loading = "lazy";
-    iframe.title = "Wedding venue map";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-
-    wrapper.append(iframe);
-    container.replaceChildren(wrapper);
 }
 
 function navigate() {

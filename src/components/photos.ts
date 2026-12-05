@@ -1,5 +1,6 @@
-import {createElement, getElement} from './weddingDetails';
 import {WeddingData} from "../utils/weddingData";
+import {createElement, getElement} from "../utils/utils";
+
 
 
 export function initLightbox(): void {
@@ -174,22 +175,11 @@ export function renderPhotoTimeline(data: WeddingData): void {
             fallback.setAttribute("role", "img");
 
             fallback.innerHTML = `
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="40"
-        height="40"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-    >
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <path d="m21 15-5-5L5 21" />
-    </svg>
+<svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+<path d="M5 21h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2m0-2v-1.59l3-3 1.29 1.29c.39.39 1.02.39 1.41 0l5.29-5.29 3 3V19h-14ZM19 5v5.59L16.71 8.3a.996.996 0 0 0-1.41 0l-5.29 5.29-1.29-1.29a.996.996 0 0 0-1.41 0l-2.29 2.29V5h14Z"></path><path d="M8.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3"></path>
+</svg>
 `;
 
             imageButton.append(fallback);
@@ -233,4 +223,23 @@ export function renderHero(photoId: string): void {
     };
 
     image.src = imageUrl;
+}
+
+
+export function initPhotoUpload(link: string)  {
+    const button = getElement("photoUploadButton") as HTMLAnchorElement;
+    const message = getElement("photoUploadMessage");
+
+        const uploadUrl = new URL(link);
+
+        // Only allow Dropbox upload URLs
+        if (
+            uploadUrl.protocol !== "https:" ||
+            uploadUrl.hostname !== "www.dropbox.com" ||
+            !uploadUrl.pathname.startsWith("/request/")
+        ) {
+            throw new Error("Invalid Dropbox upload URL");
+        }
+
+        button.href = uploadUrl.toString();
 }

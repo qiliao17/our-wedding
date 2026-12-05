@@ -1,6 +1,6 @@
 import "../styles/main.css";
 import "../styles/rsvp.css";
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqXN-46_fHjCdPeXHBHOPe_ezDfYrb9t2fz6lOb6TUNeQ4KSCDrxXTeXgpC1-cedg0rw/exec";
+const FORM_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwqXN-46_fHjCdPeXHBHOPe_ezDfYrb9t2fz6lOb6TUNeQ4KSCDrxXTeXgpC1-cedg0rw/exec";
 
 
 let timeoutId: number | undefined;
@@ -16,7 +16,7 @@ export function initRSVP(): void {
     const submitButton = document.getElementById("submitButton") as HTMLButtonElement;
     const message = document.getElementById("rsvpMessage")!;
     const successMessage = document.getElementById("successMessage")!;
-    form.action = SCRIPT_URL;
+    form.action = FORM_SUBMIT_URL;
 
 
     form.addEventListener("submit", (event: SubmitEvent) => {

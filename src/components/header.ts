@@ -1,15 +1,11 @@
+import {getElement} from "../utils/utils";
 
-export function initHeader(): void {
-    const headerContainer = document.getElementById("site-header");
-
-    if (!headerContainer) {
-        console.error("Missing #site-header container");
-        return;
-    }
+export function initHeader(initials: string): void {
+    const headerContainer = getElement("site-header");
 
     headerContainer.innerHTML = `
         <header class="header">
-            <a href="index.html#home" class="logo">J & Q</a>
+            <a href="index.html#home" class="logo">${initials}</a>
 
             <button
                 class="menu-toggle"
